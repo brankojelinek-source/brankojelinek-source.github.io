@@ -58,12 +58,11 @@ a.lnk:hover{text-decoration:underline}
 .th .meta{font-size:12.5px;line-height:1.35}
 .th .bk-text{font-size:12.5px;line-height:1.4;margin:6px 0 0}
 .phbox{display:flex;align-items:center;justify-content:center;width:100%;color:#fff;font:600 clamp(14px,2vw,20px) Arial,sans-serif;text-align:center;padding:8px}
-.masonry{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:30px 18px;align-items:end}
+.masonry{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:26px 18px;align-items:end}
 .card{margin:0;position:relative;min-width:0;display:flex;flex-direction:column;justify-content:flex-end}
-@supports (grid-template-rows:subgrid){.card{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:6px}}
-.card img{width:auto;max-width:100%;height:auto;display:block;align-self:end;justify-self:start}
-.card .ph,.card .phbox{width:100%;align-self:end}
-.card figcaption{margin-top:0;align-self:start;font-size:14px;line-height:1.4;color:var(--mute)}
+.card img{width:auto;max-width:100%;height:auto;display:block;align-self:flex-start}
+.card .ph,.card .phbox{width:100%}
+.card figcaption{margin-top:6px;min-height:2.8em;align-self:flex-start;font-size:14px;line-height:1.4;color:var(--mute)}
 .news{border-top:1px solid var(--line);padding:18px 0;position:relative}
 .news h3{margin:0 0 4px;font-size:18px}
 .date{font:600 13px var(--sans);color:var(--acc);letter-spacing:.1em}
@@ -135,6 +134,7 @@ body.edit{padding-bottom:64px}
 #fmt .fr{color:#ff7a6e}
 .sec-h{position:relative}
 .sec-l{margin:8px 0 0!important;font-size:12px!important;padding:5px 10px!important}
+.awards li.noy{grid-template-columns:1fr}
 </style>
 </head>
 <body>
@@ -144,7 +144,7 @@ body.edit{padding-bottom:64px}
 
 <script type="application/json" id="site-data">
 {
- "rev": 1796474698127,
+ "rev": 1796486353075,
  "site": {
   "footer": "© Branko Jelinek"
  },
@@ -167,38 +167,47 @@ body.edit{padding-bottom:64px}
  "bio": {
   "image": "data:image/jpeg;base64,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",
   "text": "Branko Jelinek was born in Banská Štiavnica, Slovakia, in 1978. He studied Graphic Art and Book Illustration at the Academy of Fine Arts and Design in Bratislava. In his graphic novels he focuses mainly on themes of family dysfunctions and relationships between parents and children. His core project is a loose range of comic book works with Oskar Ed, a child hero with a strange face. He lives in Prague, Czech Republic.",
-  "awards": [
+  "sections": [
    {
-    "year": "2025",
-    "text": "\u003cb>Muriel Award: Comic Book of the Year\u003c/b> (Oskar Ed: My Best Friend), Czech Republic"
+    "title": "Awards",
+    "items": [
+     {
+      "year": "2025",
+      "text": "\u003cb>Muriel Award: Comic Book of the Year\u003c/b> (Oskar Ed: My Best Friend), Czech Republic"
+     },
+     {
+      "year": "2025",
+      "text": "\u003cb>Muriel Award: Best Artwork\u003c/b> (Oskar Ed: My Best Friend), Czech Republic"
+     },
+     {
+      "year": "2025",
+      "text": "\u003cb>Muriel Award: Best Script\u003c/b> (Oskar Ed: My Best Friend), Czech Republic"
+     },
+     {
+      "year": "2025",
+      "text": "\u003cb>Czech Academy of Comics Award\u003c/b> (Oskar Ed: My Best Friend), Czech Republic"
+     },
+     {
+      "year": "2016",
+      "text": "\u003cb>Muriel Award: Comic Book of the Year\u003c/b> (Oskar Ed: My Greatest Dream), Czech Republic"
+     },
+     {
+      "year": "2016",
+      "text": "\u003cb>Muriel Award: Best Original Script\u003c/b> (Oskar Ed: My Greatest Dream), Czech Republic"
+     },
+     {
+      "year": "2016",
+      "text": "\u003cb>Special Award\u003c/b> (Oskar Ed: Arena), International Festival of Comics and Games, Łódź, Poland"
+     },
+     {
+      "year": "2010",
+      "text": "\u003cb>Grand Prix\u003c/b> (Oskar Ed: Pilgrimage), International Festival of Comics and Games, Łódź, Poland"
+     }
+    ]
    },
    {
-    "year": "2025",
-    "text": "\u003cb>Muriel Award: Best Artwork\u003c/b> (Oskar Ed: My Best Friend), Czech Republic"
-   },
-   {
-    "year": "2025",
-    "text": "\u003cb>Muriel Award: Best Script\u003c/b> (Oskar Ed: My Best Friend), Czech Republic"
-   },
-   {
-    "year": "2025",
-    "text": "\u003cb>Czech Academy of Comics Award\u003c/b> (Oskar Ed: My Best Friend), Czech Republic"
-   },
-   {
-    "year": "2016",
-    "text": "\u003cb>Muriel Award: Comic Book of the Year\u003c/b> (Oskar Ed: My Greatest Dream), Czech Republic"
-   },
-   {
-    "year": "2016",
-    "text": "\u003cb>Muriel Award: Best Original Script\u003c/b> (Oskar Ed: My Greatest Dream), Czech Republic"
-   },
-   {
-    "year": "2016",
-    "text": "\u003cb>Special Award\u003c/b> (Oskar Ed: Arena), International Festival of Comics and Games, Łódź, Poland"
-   },
-   {
-    "year": "2010",
-    "text": "\u003cb>Grand Prix\u003c/b> (Oskar Ed: Pilgrimage), International Festival of Comics and Games, Łódź, Poland"
+    "title": "Nominations & Selections",
+    "items": []
    }
   ]
  },
@@ -528,6 +537,10 @@ const migrate = d => {
       });
     }
   }
+  if (d && d.bio && !d.bio.sections) {
+    d.bio.sections = [{title: 'Awards', items: d.bio.awards || []}, {title: 'Nominations & Selections', items: []}];
+    delete d.bio.awards;
+  }
   return d;
 };
 let DATA = migrate(JSON.parse(document.getElementById('site-data').textContent));
@@ -538,6 +551,8 @@ const NEW = {
   'books.featured': () => ({img: '', title: 'Názov knihy', meta: 'strán, vydavateľ, mesto, rok', text: 'Popis knihy…', link: ''}),
   'books.sections': () => ({title: 'Nová sekcia', layout: 'rows', items: []}),
   'books.item': () => ({img: '', title: 'Názov knihy', meta: 'strán, vydavateľ, mesto, rok', text: ''}),
+  'bio.sections': () => ({title: 'Nová sekcia', items: []}),
+  'bio.item': () => ({year: '2025', text: 'Názov'}),
   'bio.awards': () => ({year: '2025', text: 'Názov ocenenia'}),
   'books.series': () => ({img: '', title: 'Názov knihy', meta: 'strán, vydavateľ, mesto, rok', text: ''}),
   'books.translations': () => ({img: '', title: 'Názov knihy', meta: 'strán, vydavateľ, mesto, rok – jazyk', text: ''}),
@@ -545,8 +560,8 @@ const NEW = {
   'gallery': () => ({img: '', title: ''})
 };
 /* nové položky v týchto zoznamoch sa zaraďujú na začiatok */
-const FIRST = new Set(['news', 'books.featured', 'books.item']);
-const KIND = list => /^books\.sections\.\d+\.items$/.test(list) ? 'books.item' : list;
+const FIRST = new Set(['news', 'books.featured', 'books.item', 'bio.item']);
+const KIND = list => /^books\.sections\.\d+\.items$/.test(list) ? 'books.item' : /^bio\.sections\.\d+\.items$/.test(list) ? 'bio.item' : list;
 
 const $nav = document.getElementById('nav'), $app = document.getElementById('app'), $foot = document.getElementById('foot');
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -616,9 +631,12 @@ const PAGES = {
       <div>${IMG('bio.image')}</div>
       <div>${T('bio.text', 'p', 'pre')}</div>
     </div>
-    <h2>Awards</h2>
-    <ul class="awards">${DATA.bio.awards.map((a, i) => `<li>${CTRL('bio.awards', i)}${T(`bio.awards.${i}.year`, 'span', 'y')}${T(`bio.awards.${i}.text`, 'span')}</li>`).join('')}</ul>
-    ${ADD('bio.awards', '+ Pridať ocenenie')}`,
+    ${DATA.bio.sections.map((s, i) => {
+      const p = `bio.sections.${i}`;
+      if (!EDIT && !s.items.length) return '';
+      return `<section class="sec"><div class="sec-h">${CTRL('bio.sections', i)}${s.title || EDIT ? T(p + '.title', 'h2', '', '✎ názov sekcie') : ''}</div><ul class="awards">${s.items.map((a, j) => `<li class="${a.year || EDIT ? '' : 'noy'}">${CTRL(p + '.items', j)}${T(`${p}.items.${j}.year`, 'span', 'y', '✎ rok')}${T(`${p}.items.${j}.text`, 'span')}</li>`).join('')}</ul>${ADD(p + '.items', '+ Pridať položku')}</section>`;
+    }).join('')}
+    ${EDIT ? ADD('bio.sections', '+ Pridať novú sekciu') : ''}`,
 
   books: () => `
     ${EDIT ? `<div style="margin-bottom:24px">${ADD('books.featured', '+ Pridať novú knihu')}</div>` : ''}
@@ -820,13 +838,13 @@ document.addEventListener('click', e => {
     if (b.dataset.act === 'layout') { pushHist(JSON.stringify(DATA)); arr.layout = arr.layout === 'thumbs' ? 'rows' : 'thumbs'; touch(); render(); return; }
     const before = JSON.stringify(DATA);
     if (b.dataset.act === 'add') { const k = KIND(list); if (FIRST.has(k)) arr.unshift(NEW[k]()); else arr.push(NEW[k]()); }
-    else if (b.dataset.act === 'del') { if (confirm(list === 'books.sections' ? 'Naozaj odstrániť celú sekciu aj s jej knihami?' : 'Naozaj odstrániť túto položku?')) arr.splice(i, 1); else return; }
+    else if (b.dataset.act === 'del') { if (confirm(/\.sections$/.test(list) ? 'Naozaj odstrániť celú sekciu aj s jej knihami?' : 'Naozaj odstrániť túto položku?')) arr.splice(i, 1); else return; }
     else if (b.dataset.act === 'up' && i > 0) [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]];
     else if (b.dataset.act === 'down' && i < arr.length - 1) [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]];
     if (JSON.stringify(DATA) !== before) pushHist(before);
     touch(); render();
     if (b.dataset.act === 'add') {
-      const el = document.querySelector(`[data-edit="${list}.${FIRST.has(KIND(list)) ? 0 : arr.length - 1}.title"]`);
+      const base = `${list}.${FIRST.has(KIND(list)) ? 0 : arr.length - 1}`, el = document.querySelector(`[data-edit="${base}.title"],[data-edit="${base}.year"],[data-edit="${base}.text"]`);
       if (el) { el.scrollIntoView({block: 'center'}); el.focus(); document.execCommand('selectAll'); }
     }
     return;
